@@ -1,0 +1,26 @@
+extends template
+
+block vars
+  - var activeMenu = 'Главная'
+  - var pageTitle = title
+
+block content
+  section.gallery
+    h2.visually-hidden Галерея раритетных автомобилей
+    each imgItem in galleryImages
+      - var itemClass = imgItem.isBig ? 'big' : ''
+      a(class=itemClass, href=imgItem.href)
+        img(src=require("../images/" + imgItem.file) alt=imgItem.alt)
+
+  section.circles
+    each c in circleCars
+      .circle-item
+        a(href=c.href)
+          img(src=require("../images/" + c.file) alt=c.title)
+        h3= c.title
+        p= c.text
+
+  section.articles-grid
+    h2.visually-hidden Статьи о раритетных автомобилях
+    each card in articleCards
+      +articleCard(card)

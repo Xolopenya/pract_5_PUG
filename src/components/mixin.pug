@@ -1,0 +1,70 @@
+mixin mainMenu(menu, active)
+  each value, key in menu
+    if key === active
+      a.active(href=value)= key
+    else
+      a(href=value)= key
+
+
+mixin articleCard(card)
+  - var hasImage = !!card.image
+  - var hasRight = hasImage && card.imageRight
+
+  article(class='article-card' + (hasRight ? ' article-card_image-right-text-right' : ''))
+    .article-card__inner(class=hasRight ? 'article-card__inner_img-right' : '')
+      if hasImage
+        .article-card__image
+          img.article-card__image-img(src=require("../images/" + card.image) alt=card.title)
+
+      .article-card__body
+        h3.article-card__title(class=card.centerTitle ? 'article-card__title_center' : '')= card.title
+        p.article-card__desc= card.desc
+        button.article-card__btn Подробнее
+
+
+mixin carsTable(rows, titles, captionText)
+  - var data = rows || []
+  - var headers = titles || []
+  - var cap = captionText || 'Таблица данных'
+  - var keys = (data.length > 0) ? Object.keys(data[0]) : []
+
+  .table-wrapper
+    table.data-table(border="1" cellspacing="0" cellpadding="4")
+      caption= cap
+
+      thead
+        tr
+          each key, i in keys
+            th= headers[i] || key
+
+      tbody
+        each row in data
+          tr
+            each key in keys
+              td= row[key]
+
+
+mixin sortForm(rows, titles, actionUrl)
+  - var data = rows || []
+  - var headers = titles || []
+  - var action = actionUrl || '/sort'
+  - var keys = (data.length > 0) ? Object.keys(data[0]) : []
+
+  h2 Сортировка
+  form(action=action method="get")
+    - var levels = [1, 2, 3]
+
+    each lvl in levels
+      p
+        | #{lvl === 1 ? 'Первый' : (lvl === 2 ? 'Второй' : 'Третий')} уровень:
+        select(name='sort' + lvl id='sort' + lvl)
+          option(value='') Нет
+          each key, i in keys
+            option(value=key)= headers[i] || key
+        label
+          input(type="checkbox" name='desc' + lvl)
+          |  по убыванию?
+
+
+
+

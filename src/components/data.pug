@@ -1,0 +1,317 @@
+block variables
+  - var title = 'Раритетные автомобили'
+
+  -
+    var dictMenu = {
+      'Главная': 'index.html',
+      'Данные': 'data.html',
+      'Дополнительно': '#',
+      'Справка': '#'
+    }
+
+  -
+    var galleryImages = [
+      {
+        href: 'car.html',
+        file: 'ferrari_250_gto.jpg',
+        alt: 'Ferrari 250 GTO',
+        isBig: true
+      },
+      {
+        href: 'bugatti-type-57sc-atlantic.html',
+        file: 'bugatti_type57sc_atlantic.jpg',
+        alt: 'Bugatti Type 57SC Atlantic',
+        isBig: false
+      },
+      {
+        href: 'mercedes-300sl-gullwing.html',
+        file: 'mercedes_300sl.jpg',
+        alt: 'Mercedes-Benz 300SL Gullwing',
+        isBig: false
+      }
+    ]
+
+  -
+    var circleCars = [
+      {
+        href: 'aston-db4-gt-zagato.html',
+        file: 'aston_db4_gt_zagato.jpg',
+        title: 'Aston Martin DB4 GT Zagato',
+        text: 'Легендарный британский спорткар.'
+      },
+      {
+        href: 'lamborghini-miura-sv.html',
+        file: 'lamborghini_miura_sv.jpg',
+        title: 'Lamborghini Miura SV',
+        text: 'Первая серийная суперкар-икона.'
+      },
+      {
+        href: 'car.html',
+        file: 'ferrari_250_gto.jpg',
+        title: 'Ferrari 250 GTO',
+        text: 'Эталон итальянского стиля и скорости.'
+      }
+    ]
+
+  -
+    var articleCards = [
+      {
+        title: 'Jaguar XKSS',
+        desc: 'Лимитированная дорожная версия гоночного D-Type, созданная для клиентов, мечтавших о почти гоночной машине на каждый день.',
+        centerTitle: true,
+        image: '',
+        imageRight: false
+      },
+      {
+        title: 'Alfa Romeo 33 Stradale',
+        desc: 'Один из самых красивых спорткаров 1960-х: среднемоторный V8, двери «крыло бабочки» и экстремально лёгкий гоночный кузов.',
+        centerTitle: true,
+        image: '',
+        imageRight: false
+      },
+      {
+        title: 'Maserati 250F',
+        desc: 'Формульный болид 1950-х, на котором Фанхио и другие легенды побеждали в Гран-при, став иконой эпохи классических гонок.',
+        centerTitle: true,
+        image: '',
+        imageRight: false
+      },
+      {
+        title: 'Ferrari 250 GTO',
+        desc: 'Омологационная GT-модель начала 1960-х с лёгким кузовом Scaglietti и гоночной аэродинамикой.',
+        centerTitle: false,
+        image: 'ferrari_250_gto.jpg',
+        imageRight: true
+      },
+      {
+        title: 'Porsche 550 Spyder',
+        desc: 'Компактный и лёгкий родстер с центральным мотором, прославившийся успехами в гонках и культовым статусом у коллекционеров.',
+        centerTitle: true,
+        image: '',
+        imageRight: false
+      },
+      {
+        title: 'Bugatti Type 57SC Atlantic',
+        desc: 'Разделённые панели кузова и длинный капот делают Atlantic скульптурой на колёсах.',
+        centerTitle: false,
+        image: 'bugatti_type57sc_atlantic.jpg',
+        imageRight: true
+      },
+      {
+        title: 'BMW 507 Roadster',
+        desc: 'Стильный алюминиевый родстер конца 1950-х, сочетавший комфорт гран-турера и харизму классического немецкого спортивного авто.',
+        centerTitle: true,
+        image: '',
+        imageRight: false
+      },
+      {
+        title: 'Mercedes-Benz 300SL Gullwing',
+        desc: 'Пространственная рама и механический впрыск Bosch задали новый стандарт для спорткаров.',
+        centerTitle: false,
+        image: 'mercedes_300sl.jpg',
+        imageRight: true
+      },
+      {
+        title: 'Aston Martin DB5 Vantage',
+        desc: 'Усовершенствованная версия DB5 с более мощным мотором, ассоциирующаяся с эпохой джентльменов-агентов и люксовых GT.',
+        centerTitle: true,
+        image: '',
+        imageRight: false
+      }
+    ]
+
+  -
+    var ferrariDetail = {
+      title: 'Ferrari 250 GTO (1962–1964)',
+      image: 'ferrari_250_gto.jpg',
+      caption: 'Ferrari 250 GTO (1962–1964)',
+      facts: [
+        { label: 'Страна', value: 'Италия' },
+        { label: 'Двигатель', value: 'V12 Colombo 2953 см³' },
+        { label: 'Мощность', value: '~300 л.с.' },
+        { label: 'Разгон 0–100', value: '~5,8 с' },
+        { label: 'Трансмиссия', value: '5-ступенчатая МКПП' },
+        { label: 'Тираж', value: '~36 экз.' }
+      ],
+      history: 'Проект создавался под руководством Джотто Биццаррини и Мауро Форгьери как омологационная модель класса GT. Кузова для части машин изготавливались Scaglietti. Конструкция сочетала трубчатую раму и лёгкие панели, а аэродинамика отрабатывалась прямо на трассе — в духе эпохи.',
+      racing: '250 GTO побеждала в классе GT на чемпионатах World Sportscar в 1962–1964 годах, отличалась стабильной надёжностью на марафонах. Многие экземпляры имеют документированную гоночную историю, что повышает их ценность.',
+      tech: 'Атмосферный V12 Colombo с шестью карбюраторами Weber, сухой картер, дисковые тормоза, малый вес (около 900–950 кг) и сбалансированная развесовка. Салон спартанский: всё во имя скорости.',
+      rarity: 'Чрезвычайно низкий тираж и непрерывная гоночная биография сделали GTO одним из самых дорогих классических Ferrari: на закрытых сделках и аукционах машины уходят за десятки миллионов долларов.',
+      interesting: 'У отдельных экземпляров разные носовые панели (серии I/II). Индивидуальные особенности кузова и истории владения тщательно отслеживаются коллекционерами.'
+    }
+  -
+    var carsTitles = [
+      'Марка','Модель','Год','Страна','Тип кузова','Двигатель',
+      'Объём (л)','Мощность (л.с.)','0–100 (с)','Трансмиссия','Тираж (шт.)','Цена, $ (оценка)'
+    ]
+  -
+    var carsTable = [
+      {
+        brand: 'Ferrari',
+        model: '250 GTO',
+        year: 1963,
+        country: 'Италия',
+        body: 'Купе',
+        engine: 'V12',
+        volume: 3.0,
+        power: 300,
+        accel: 5.8,
+        transmission: 'МКПП',
+        production: 36,
+        price: '52,000,000'
+      },
+      {
+        brand: 'Bugatti',
+        model: 'Type 57SC Atlantic',
+        year: 1937,
+        country: 'Франция',
+        body: 'Купе',
+        engine: 'I8',
+        volume: 3.3,
+        power: 210,
+        accel: 10.0,
+        transmission: 'МКПП',
+        production: 4,
+        price: '100,000,000'
+      },
+      {
+        brand: 'Mercedes-Benz',
+        model: '300SL Gullwing',
+        year: 1955,
+        country: 'Германия',
+        body: 'Купе',
+        engine: 'I6',
+        volume: 3.0,
+        power: 215,
+        accel: 8.8,
+        transmission: 'МКПП',
+        production: 1400,
+        price: '1,500,000'
+      },
+      {
+        brand: 'Aston Martin',
+        model: 'DB4 GT Zagato',
+        year: 1961,
+        country: 'Великобритания',
+        body: 'Купе',
+        engine: 'I6',
+        volume: 3.7,
+        power: 314,
+        accel: 6.1,
+        transmission: 'МКПП',
+        production: 19,
+        price: '14,000,000'
+      },
+      {
+        brand: 'Lamborghini',
+        model: 'Miura SV',
+        year: 1972,
+        country: 'Италия',
+        body: 'Купе',
+        engine: 'V12',
+        volume: 3.9,
+        power: 385,
+        accel: 6.7,
+        transmission: 'МКПП',
+        production: 150,
+        price: '3,000,000'
+      },
+      {
+        brand: 'McLaren',
+        model: 'F1',
+        year: 1995,
+        country: 'Великобритания',
+        body: 'Купе',
+        engine: 'V12',
+        volume: 6.1,
+        power: 627,
+        accel: 3.2,
+        transmission: 'МКПП',
+        production: 106,
+        price: '20,000,000'
+      },
+      {
+        brand: 'Porsche',
+        model: '959',
+        year: 1987,
+        country: 'Германия',
+        body: 'Купе',
+        engine: 'B6',
+        volume: 2.85,
+        power: 450,
+        accel: 3.7,
+        transmission: 'МКПП',
+        production: 292,
+        price: '2,100,000'
+      },
+      {
+        brand: 'Shelby',
+        model: 'Cobra 427',
+        year: 1966,
+        country: 'США',
+        body: 'Родстер',
+        engine: 'V8',
+        volume: 7.0,
+        power: 425,
+        accel: 4.2,
+        transmission: 'МКПП',
+        production: 348,
+        price: '2,500,000'
+      },
+      {
+        brand: 'Ford',
+        model: 'GT40 Mk II',
+        year: 1966,
+        country: 'США',
+        body: 'Купе',
+        engine: 'V8',
+        volume: 7.0,
+        power: 485,
+        accel: 4.2,
+        transmission: 'МКПП',
+        production: 8,
+        price: '12,000,000'
+      },
+      {
+        brand: 'Jaguar',
+        model: 'E-Type Series 1 3.8',
+        year: 1963,
+        country: 'Великобритания',
+        body: 'Купе',
+        engine: 'I6',
+        volume: 3.8,
+        power: 265,
+        accel: 7.0,
+        transmission: 'МКПП',
+        production: 17500,
+        price: '350,000'
+      },
+      {
+        brand: 'Alfa Romeo',
+        model: '8C 2900B',
+        year: 1938,
+        country: 'Италия',
+        body: 'Кабриолет',
+        engine: 'I8',
+        volume: 2.9,
+        power: 180,
+        accel: 11.0,
+        transmission: 'МКПП',
+        production: 20,
+        price: '18,000,000'
+      },
+      {
+        brand: 'Ferrari',
+        model: '288 GTO',
+        year: 1985,
+        country: 'Италия',
+        body: 'Купе',
+        engine: 'V8',
+        volume: 2.9,
+        power: 400,
+        accel: 4.9,
+        transmission: 'МКПП',
+        production: 272,
+        price: '3,200,000'
+      }
+    ]

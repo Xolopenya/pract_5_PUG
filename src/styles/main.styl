@@ -1,0 +1,289 @@
+body
+  font-family Arial, sans-serif
+  background-color #fff
+  margin 0
+  padding 0
+
+.logo-bar
+  background-color #55b3ff
+  color white
+  font-weight bold
+  padding 10px 20px
+  margin 10px 15px 0 15px
+  border-radius 3px
+
+buttonPill(padY = 4px, padX = 14px, fs = 12px, radius = 12px)
+  padding padY padX
+  font-size fs
+  border-radius radius
+
+articleBtnBase(justify = center, align = center)
+  margin-left auto
+  align-self flex-end
+  display inline-flex
+  justify-content justify
+  align-items align
+  width auto
+  border none
+  cursor pointer
+  background-color #1e6bb8
+  color #fff
+  appearance none
+
+nav
+  display flex
+  justify-content center
+  background-color white
+  padding 12px 0
+  margin 0 15px
+
+  a
+    text-decoration none
+    color black
+    font-weight bold
+    margin 0 10px
+    padding 6px 14px
+    border-top-right-radius 10px
+    border-bottom-left-radius 10px
+    transition 0.3s
+
+    &.active
+      background-color #1e6bb8
+      color white
+
+    &:hover
+      background-color #1e6bb8
+      color white
+
+.gallery
+  display grid
+  grid-template-columns 2fr 1fr
+  grid-template-rows repeat(2, 220px)
+  gap 10px
+  width 85%
+  margin 25px auto
+
+  img
+    width 100%
+    height 100%
+    object-fit cover
+    display block
+
+  .big
+    grid-row 1 / 3
+
+.circles
+  display flex
+  justify-content center
+  align-items flex-start
+  gap 20%
+  width 85%
+  margin 40px auto 60px auto
+  text-align center
+
+  .circle-item
+    width 150px
+
+    img
+      width 150px
+      height 150px
+      border-radius 50%
+      object-fit cover
+      box-shadow 0 2px 5px rgba(0, 0, 0, 0.2)
+
+    h3
+      margin 10px 0 5px 0
+      font-size 16px
+
+    p
+      margin 0
+      color #444
+      font-size 14px
+
+.articles-grid
+  width 85%
+  margin 0 auto 50px auto
+  display grid
+  grid-template-columns repeat(3, 1fr)
+  gap 25px
+
+.article-card
+  background-color #ffffff
+  border-radius 6px
+  padding 14px 16px
+
+  &__inner
+    display flex
+    gap 14px
+    align-items stretch
+
+    &_img-right
+      flex-direction row-reverse
+
+  &__image
+    min-width 90px
+    max-width 120px
+    border-radius 4px
+    overflow hidden
+    display flex
+    align-items center
+    justify-content center
+
+  &__image-img
+    width 100%
+    height 100%
+    object-fit cover
+    display block
+
+  &__body
+    display flex
+    flex-direction column
+    flex 1
+
+  &__title
+    font-weight bold
+    margin 2px 0 4px 0
+    font-size 15px
+
+    &_center
+      text-align center
+
+  &__desc
+    margin 0 0 8px 0
+    font-size 13px
+    color #555
+
+  &__btn
+    articleBtnBase(center, center)
+    buttonPill(4px, 14px, 12px, 12px)
+
+    &:hover
+      opacity 0.9
+
+  &_image-right-text-right
+    text-align right
+
+    .article-card__body
+      text-align right
+
+.table-wrapper
+  width 95%
+  margin 20px auto
+  overflow-x auto
+
+.data-table
+  width 100%
+  border-collapse collapse
+  font-size 13px
+  min-width 700px
+
+  th,
+  td
+    border 1px solid #ccc
+    padding 4px 6px
+    text-align center
+
+  thead
+    background-color #eee
+    font-weight bold
+
+.car-detail__image
+  max-width 640px
+  margin 20px auto
+  text-align center
+
+  img
+    display block
+    width 100%
+    height auto
+    border-radius 4px
+    box-shadow 0 2px 5px rgba(0,0,0,0.2)
+
+  figcaption
+    margin-top 8px
+    font-size 14px
+    color #222
+
+footer
+  background-color #333
+  color white
+  text-align center
+  padding 10px
+  font-size 14px
+  margin-top 30px
+
+.visually-hidden
+  position absolute
+  width 1px
+  height 1px
+  padding 0
+  margin -1px
+  overflow hidden
+  clip rect(0, 0, 0, 0)
+  white-space nowrap
+  border 0
+
+@media (max-width: 992px)
+  .articles-grid
+    grid-template-columns repeat(2, 1fr)
+
+@media (max-width: 640px)
+  .articles-grid
+    grid-template-columns 1fr
+
+  .article-card
+    &__inner
+      flex-direction column
+
+      &_img-right
+        flex-direction column
+
+    &__image
+      max-width 100%
+
+    &_image-right-text-right
+      text-align left
+
+      .article-card__body
+        text-align left
+
+    &__btn
+      margin-left 0
+      align-self flex-start
+
+@media (max-width: 600px)
+  nav
+    display grid
+    grid-template-columns 1fr 1fr
+    gap 8px 12px
+    justify-items center
+
+    a
+      margin 0
+      width 100%
+      text-align center
+
+@media (max-width: 800px)
+  .gallery
+    display flex
+    flex-direction column
+    width 90%
+
+    a
+      width 100%
+      height auto
+
+    img
+      height auto !important
+
+    .big
+      grid-row auto
+
+@media (max-width: 800px)
+  .circles
+    flex-direction column
+    gap 30px
+    align-items center
+
+    .circle-item
+      width 160px

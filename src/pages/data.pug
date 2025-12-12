@@ -1,0 +1,91 @@
+extends template
+
+block vars
+  - var activeMenu = 'Данные'
+  - var pageTitle = 'Табличные данные и формы обработки'
+
+block content
+  section
+    h1 Табличные данные и формы обработки
+    h2 Таблица данных
+
+    +carsTable(carsTable, carsTitles, 'Характеристики')
+
+  hr
+
+  section
+    h2 Формы настройки обработки
+    h2 График
+
+    fieldset
+      legend Значение по оси OX
+      p
+        label
+          input(type="radio" name="x" value="Марка" checked)
+          |  Марка
+      p
+        label
+          input(type="radio" name="x" value="Страна")
+          |  Страна
+      p
+        label
+          input(type="radio" name="x" value="Год")
+          |  Год
+      p
+        label
+          input(type="radio" name="x" value="Модель")
+          |  Модель
+
+    fieldset
+      legend Результат
+      p
+        label
+          input(type="checkbox" name="y_power" checked)
+          |  Макс Мощность (л.с.)
+      p
+        label
+          input(type="checkbox" name="y_accel")
+          |  Среднее 0–100 (с)
+      p
+        label
+          input(type="checkbox" name="y_volume")
+          |  Средний Объём (л)
+      p
+        label
+          input(type="checkbox" name="y_price")
+          |  Максимальная Цена ($)
+
+    p
+      input(type="submit" value="Построить")
+    p
+      i Здесь будет график.
+
+  section
+    h2 Фильтр
+    form(action="/filter" method="get")
+      p
+        label(for="brand") Марка:
+        input#brand(type="text" name="brand" placeholder="Ferrari")
+      p
+        label(for="model") Модель:
+        input#model(type="text" name="model" placeholder="250 GTO")
+      p
+        label(for="country") Страна:
+        input#country(type="text" name="country" placeholder="Италия")
+      p
+        label(for="year_from") Год: от
+        input#year_from(type="number" name="year_from" min="1900" max="2025" value="1930")
+        label(for="year_to") до
+        input#year_to(type="number" name="year_to" min="1900" max="2025" value="2025")
+      p
+        label(for="hp_min") Мощность ≥
+        input#hp_min(type="number" name="hp_min" min="0" step="1" value="200")
+        label(for="accel_max") 0–100 ≤
+        input#accel_max(type="number" name="accel_max" min="0" step="0.1" value="6.0")
+      p
+        input(type="submit" value="Найти")
+
+  section
+    +sortForm(carsTable, carsTitles, '/sort')
+
+      

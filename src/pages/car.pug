@@ -1,0 +1,34 @@
+extends template
+
+block vars
+  - var activeMenu = 'Дополнительно'
+  - var pageTitle = ferrariDetail.title
+
+block content
+  article.car-detail
+    figure.car-detail__image
+      img(src=require("../images/" + ferrariDetail.image) alt=ferrariDetail.title)
+      figcaption= ferrariDetail.caption
+
+    h2 Ключевые факты
+    ul
+      each fact in ferrariDetail.facts
+        li
+          b #{fact.label + ': '}
+          | #{fact.value}
+
+    h2 История создания
+    p= ferrariDetail.history
+
+    h2 Гоночные достижения
+    p= ferrariDetail.racing
+
+    h2 Технические особенности
+    p= ferrariDetail.tech
+
+    h2 Редкость и стоимость
+    p= ferrariDetail.rarity
+
+    details(open)
+      summary Интересные факты
+      p= ferrariDetail.interesting
